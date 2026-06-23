@@ -23,7 +23,20 @@ Resource/Assembler, organizado en los bounded contexts `registry` y `shared`.
 A continuacion se detallan las instrucciones para crear el proyecto con Spring Initializr. Mas
 informacion en: https://start.spring.io/
 
-**Ingresar** a https://start.spring.io/ y **configurar** los siguientes valores:
+> [!TIP]
+> **Primer paso (recomendado):** use el siguiente enlace, que abre Spring Initializr ya
+> preconfigurado con todas las bibliotecas necesarias (Spring Web, Spring Data JPA, Validation,
+> PostgreSQL Driver, Lombok, DevTools y SpringDoc OpenAPI). Solo presione **GENERATE** para
+> descargar el proyecto base:
+>
+> https://start.spring.io/#!type=maven-project&language=java&platformVersion=4.0.6&packaging=jar&configurationFileFormat=properties&jvmVersion=26&groupId=com.sensibo.platform&artifactId=pc211990u202610123&packageName=com.sensibo.platform.u202610123&dependencies=data-jpa,validation,web,devtools,postgresql,lombok,springdoc-openapi
+>
+> Antes de generar, **reemplace** en el formulario el `Artifact` (`pc211990u202610123`) y el
+> `Package name` (`com.sensibo.platform.u202610123`) por los suyos: `pc2nrcucode` y
+> `com.sensibo.platform.u<codigo>`.
+
+Si prefiere configurarlo manualmente, **ingresar** a https://start.spring.io/ y **configurar** los
+siguientes valores:
 
 ```
 Project:      Maven
@@ -51,7 +64,8 @@ Spring Boot DevTools
 ### 1.1. Agregar dependencias adicionales al pom.xml
 
 **Agregar** dentro de `<dependencies>` la dependencia de OpenAPI (Swagger UI) y la de `pluralize`
-(necesaria por la estrategia de nombres de base de datos):
+(necesaria por la estrategia de nombres de base de datos). Si uso el enlace preconfigurado del
+primer paso, SpringDoc OpenAPI ya esta incluido y solo necesita agregar `pluralize`:
 
 ```xml
 <dependency>
